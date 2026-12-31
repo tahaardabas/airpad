@@ -23,8 +23,8 @@ function validateManifest(gameId, manifest) {
     if (typeof manifest[field] !== 'string' || !manifest[field]) throw new Error(`manifest.${field} eksik.`);
   }
   const { minPlayers, maxPlayers } = manifest;
-  if (!Number.isInteger(minPlayers) || !Number.isInteger(maxPlayers) || minPlayers < 1 || maxPlayers < minPlayers) {
-    throw new Error('minPlayers ve maxPlayers tam sayı olmalı ve 1 <= min <= max sağlanmalı.');
+  if (!Number.isInteger(minPlayers) || !Number.isInteger(maxPlayers) || minPlayers < 0 || maxPlayers < minPlayers) {
+    throw new Error('minPlayers ve maxPlayers tam sayı olmalı ve 0 <= min <= max sağlanmalı.');
   }
   return {
     ...manifest,

@@ -4,7 +4,10 @@
 
 Bir ekranı oyun alanına, telefonları kumandaya çeviren parti oyunu platformu. Tamamen statiktir: kurulacak sunucu, derleme adımı ya da paket yoktur.
 
-İlk oyun **Vampir Köylü** (4-15 oyuncu). Bağlantıyı ve tuşları denemek için ayrıca **Girdi Monitörü** ekranı var.
+- **Vampir Köylü:** Sesli moderatörlü gizli rol oyunu (4-15 oyuncu).
+- **Kum Saati:** Ekranı kumla dolduran geri sayım, telefonlar aynı süreyi gösterir (0-15 oyuncu).
+- **Choose!:** Parmağını basılı tutanlar arasından rastgele seçer (0-15 oyuncu).
+- **Girdi Monitörü:** Bağlantıyı ve tuşları denemek için.
 
 ## Bilgisayarda deneme
 
@@ -26,7 +29,7 @@ Gerçek telefonla denemek için ana ekranı `localhost` yerine bilgisayarın yer
 2. Depoda **Settings > Pages** sayfasını açın, kaynak olarak **Deploy from a branch**, dal olarak `main`, klasör olarak `/ (root)` seçin.
 3. Birkaç dakika sonra `https://kullanici.github.io/depo/` adresi açılır.
 
-`.nojekyll` dosyasını silmeyin. O olmadan GitHub, `_template` gibi alt çizgiyle başlayan klasörleri yayına almaz.
+`.nojekyll` dosyasını silmeyin. O olmadan GitHub, `_shared` ve `_template` gibi alt çizgiyle başlayan klasörleri yayına almaz; Kum Saati ve Choose! açılmaz.
 
 ## Bilinmesi gerekenler
 
@@ -59,6 +62,22 @@ Moderatör bilgisayardır: geceyi, sırayı ve sonucu sesli okur. Telefonlar giz
 
 Süreler `js/games/vampir-koylu/host.js` dosyasının başındaki `SECONDS` içindedir, ayarların başlangıç değerleri `manifest.js` içindedir.
 
+## Kum Saati
+
+Telefon bağlı olmadan da açılır.
+
+- Süreyi değiştirmek için saate dokunup kadranı çevirin. Kadranın tam turu 30 saniyeden 60 dakikaya kadar seçilir.
+- Telefonlar aynı süreyi gösterir. Herkes **Hazırım** deyince süre kendiliğinden başlar.
+- **Ayarlar**'dan telefonların süreyi başlatıp durdurmasına izin verilebilir; zil, titreşim ve telefondaki kum kapatılabilir.
+
+## Choose!
+
+Telefon bağlı olmadan da açılır.
+
+- Dokunmatik ekranda (tablet, telefon) herkes parmağını ekrana koyar, en çok 10 parmak. Bilgisayar ya da televizyonda herkes **kendi telefonunu** basılı tutar. İkisi birlikte de olur.
+- Son parmaktan sonra halka dolar, kura çekilir ve seçilenler büyür. Seçilen parmak o sırada kalkarsa kura baştan başlar.
+- **Ayarlar**'dan kaç kişinin seçileceği (1-10), bekleme ve seçim süreleri değişir. Kuranın başlaması için seçilecek kişiden en az bir fazla parmak gerekir.
+
 ## Yeni Oyun Nasıl Eklenir?
 
 `js/core/` altındaki dosyalara dokunmanız gerekmez.
@@ -70,6 +89,8 @@ Süreler `js/games/vampir-koylu/host.js` dosyasının başındaki `SECONDS` içi
    ```js
    export const GAMES = [
      'vampir-koylu',
+     'kum-saati',
+     'parmak-secici',
      'input-monitor',
      'bilgi-yarismasi',
    ];
@@ -83,7 +104,7 @@ Oyun lobide görünür. Bir hata varsa listede nedeni yazar, ayrıntısı taray�
 |------|----------|
 | `id` | Klasör adıyla aynı olmalı |
 | `name`, `description` | Lobide görünür |
-| `minPlayers` | Bu sayıya ulaşılmadan oyun başlatılamaz |
+| `minPlayers` | Bu sayıya ulaşılmadan oyun başlatılamaz. `0` ise telefonsuz da açılır |
 | `maxPlayers` | En fazla 15. Fazlası izleyici olur, yer açılınca oyuna girer |
 | `defaultLayout` | Oyun başlarken telefonlarda açılacak kumanda (`layoutConfig`) |
 
@@ -151,5 +172,6 @@ broadcast({ type: MSG.GAME_START, layoutConfig: { type: 'buzzer', label: 'BAS' }
 | `js/core/game-loader.js` | Oyunları listeleme, başlatma, kapatma |
 | `js/core/wake-lock.js` | Ekranı açık tutma |
 | `js/games/` | Oyunlar, şablon ve kayıt listesi |
+| `js/games/_shared/` | Oyunların ortak kullanabileceği parçalar: ayar formu, sinyal sesi, `TIMER_SYNC`, `PICK_RESULT` ve `HAPTIC` mesajları |
 
 Protokole belgedekilere ek iki mesaj vardır: `PONG` (telefon kopmayı ve gecikmeyi ölçer) ve `REJECTED` (oda dolu ya da kumanda başka sekmede açıldı).

@@ -4,5 +4,7 @@
  */
 export const GAMES = [
   'vampir-koylu',
+  'kum-saati',
+  'parmak-secici',
   'input-monitor',
 ];
