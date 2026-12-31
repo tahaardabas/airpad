@@ -1,5 +1,7 @@
 # AirPad
 
+**Oyunu aç: https://tahaardabas.github.io/airpad/**
+
 Bir ekranı oyun alanına, telefonları kumandaya çeviren parti oyunu platformu. Tamamen statiktir: kurulacak sunucu, derleme adımı ya da paket yoktur.
 
 İlk oyun **Vampir Köylü** (4-15 oyuncu). Bağlantıyı ve tuşları denemek için ayrıca **Girdi Monitörü** ekranı var.
