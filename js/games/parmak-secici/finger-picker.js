@@ -155,7 +155,7 @@ export class FingerPicker {
     const { entries, winners, state } = this.#draw;
     const seated = entries.filter((entry) => !entry.id.startsWith(TOUCH));
     const base = Math.min(72, Math.max(30, Math.min(this.#width, this.#height) * 0.1));
-    const { seats, gap } = seatsAround(this.#width, this.#height, seated.length);
+    const { seats, gap } = seatsAround(this.#width, this.#height, seated.length, base * 1.7);
     const radius = Math.min(base, gap * 0.38); // Geri sayım halkaları da birbirine değmesin
     seated.forEach((entry, index) => this.#moveTo(entry.id, seats[index]));
     for (const id of this.#spots.keys()) {
@@ -226,14 +226,17 @@ export class FingerPicker {
 /**
  * Telefondakileri ekranın çevresindeki elipse, aralarındaki yol eşit olacak biçimde dizer.
  * Eşit açı kullanılsaydı geniş ekranda sağdakiler ve soldakiler üst üste binerdi.
+ * margin, kazananın büyüyen dairesi kenardan taşmasın diye bırakılan paydır.
  */
-function seatsAround(width, height, count) {
+function seatsAround(width, height, count, margin) {
   if (!count) return { seats: [], gap: Infinity };
   const start = count === 2 ? Math.PI : -Math.PI / 2; // İki kişi karşılıklı, soldan sağa oturur
   const steps = 360;
+  const radiusX = Math.min(width * 0.38, width / 2 - margin);
+  const radiusY = Math.min(height * 0.34, height / 2 - margin);
   const points = Array.from({ length: steps + 1 }, (_, step) => {
     const angle = start + (step / steps) * Math.PI * 2;
-    return { x: width / 2 + Math.cos(angle) * width * 0.38, y: height / 2 + Math.sin(angle) * height * 0.34 };
+    return { x: width / 2 + Math.cos(angle) * radiusX, y: height / 2 + Math.sin(angle) * radiusY };
   });
   const distances = [0];
   for (let i = 1; i <= steps; i += 1) {
