@@ -1,0 +1,4 @@
+# Yalnızca bu bilgisayarda kalan dosyalar
+/.claude/
+/gemini-code-*.md
+/vampir-koylu/

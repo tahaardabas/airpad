@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AirPad ana ekran</title>
+  <meta name="theme-color" content="#0f2b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/host.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"
+          integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"
+          integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
+  <script type="module" src="js/host-app.js"></script>
+</head>
+<body data-view="lobby">
+  <header class="topbar">
+    <a class="topbar__brand" href="index.html">AirPad</a>
+    <p class="topbar__room" id="bar-room" hidden></p>
+    <ul class="topbar__players" id="bar-players" aria-label="Oyuncular" hidden></ul>
+    <p class="link-status" id="link-status" data-state="connecting" role="status">Oda açılıyor</p>
+    <button class="button button--quiet" id="back-to-lobby" type="button" hidden>Lobiye dön</button>
+  </header>
+
+  <p class="notice" id="notice" role="alert" hidden></p>
+
+  <main class="lobby" id="lobby">
+    <section class="invite" aria-labelledby="invite-title">
+      <div class="invite__qr" id="qr" role="img" aria-label="Katılma adresinin QR kodu"></div>
+      <div class="invite__text">
+        <h1 id="invite-title">Telefonunla QR kodu okut</h1>
+        <p>ya da telefonda <strong id="join-url"></strong> adresini açıp bu kodu gir:</p>
+        <p class="room-code" id="room-code" aria-label="Oda kodu"></p>
+        <p><a id="test-controller" href="controller.html" target="_blank" rel="noopener">Telefonsuz denemek için bu bilgisayarda kumanda aç</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="players-title">
+      <h2 id="players-title">Oyuncular <span id="player-count"></span></h2>
+      <ol class="slots" id="slots"></ol>
+    </section>
+
+    <section aria-labelledby="games-title">
+      <h2 id="games-title">Ne açılsın?</h2>
+      <ul class="games" id="games"></ul>
+    </section>
+  </main>
+
+  <main class="stage" id="stage" hidden></main>
+
+  <script>
+    if (location.protocol === 'file:') {
+      var notice = document.getElementById('notice');
+      notice.textContent = 'Bu sayfa dosyaya çift tıklanarak açıldığında çalışmaz. README dosyasındaki “Bilgisayarda deneme” adımlarını izleyin.';
+      notice.hidden = false;
+    }
+  </script>
+</body>
+</html>

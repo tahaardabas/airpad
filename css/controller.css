@@ -1,0 +1,94 @@
+/* Telefon: ekranın tamamı oyuncunun renginde bir kumanda gövdesi, tuşlar koyu */
+
+body { background: var(--player); color: var(--ink); transition: background-color .15s; }
+:focus-visible { outline-color: var(--ink); }
+
+/* --- Katılma formu (burada kaydırma ve yazı seçimi serbest) --- */
+.join { min-height: 100dvh; display: grid; place-items: center; padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); }
+.join form { width: 100%; max-width: 24rem; display: grid; gap: 1.25rem; }
+.join__error { padding: .75rem 1rem; border-radius: .6rem; background: var(--ink); color: var(--paper); }
+.field { display: grid; gap: .4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { padding: 0; font-weight: 600; }
+.field legend { margin-bottom: .4rem; }
+.field > input { width: 100%; padding: .7rem 1rem; border: 2px solid var(--ink); border-radius: .6rem; background: var(--ink); color: var(--paper); font-size: 1.25rem; }
+.field > .code-input { padding-block: .5rem; font-size: 1.75rem; }
+.join .button { background: var(--ink); box-shadow: none; color: var(--paper); padding: 1rem; font-size: 1.125rem; }
+
+.colors { display: grid; grid-template-columns: repeat(8, 1fr); gap: .4rem; }
+.color { position: relative; display: block; aspect-ratio: 1; border-radius: 50%; background: var(--swatch); border: 3px solid var(--ink); cursor: pointer; }
+.color input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.color:has(:checked)::after { content: ''; position: absolute; inset: 22%; border-radius: 50%; background: var(--ink); }
+.color:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* --- Kumanda kilidi: kaydırma, yakınlaştırma, seçim, uzun basma menüsü yok --- */
+body[data-view='play'] { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; }
+.play, .play * { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.play { height: 100%; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+.hud { display: flex; align-items: center; gap: 1rem; min-height: 3rem; padding: .4rem 1rem; }
+.hud .link-status { font-size: .9375rem; }
+.hud .link-status::before { border: 2px solid var(--ink); width: .85rem; height: .85rem; }
+.hud__status { flex: 1; text-align: center; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud__score { font: 700 1.5rem/1 var(--display); }
+.hud__leave { padding: .45rem .9rem; border: 2px solid var(--ink); border-radius: .5rem; background: transparent; color: var(--ink); font-weight: 600; }
+.hud__message { padding: 0 1rem; text-align: center; font-weight: 600; }
+.hud__message:empty, .hud__score:empty { display: none; }
+
+.surface { flex: 1; min-height: 0; position: relative; container-type: size; }
+.pad { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 1rem; }
+.pad--custom { flex-direction: column; justify-content: center; }
+
+/* --- Tuşlar --- */
+.key {
+  --drop: .4rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--ink);
+  color: var(--player);
+  font: 700 1rem/1.1 var(--display);
+  box-shadow: 0 var(--drop) 0 rgb(8 25 27 / .35);
+}
+.key--round { container-type: inline-size; padding: 0; border-radius: 50%; aspect-ratio: 1; }
+.key__label { font-size: max(.75rem, min(42cqi, 100cqi / var(--chars))); }
+.key.is-down { transform: translateY(var(--drop)); box-shadow: none; background: var(--paper); color: var(--ink); }
+
+.pad--buzzer { justify-content: center; }
+.key--buzzer { --drop: 1rem; width: min(84cqw, 84cqh); }
+
+/* D-pad: dört kol tek parça durur, dokunma alanı köşeleri de kapsar */
+.dpad { flex: none; width: min(48cqw, 90cqh, 24rem); aspect-ratio: 1; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); background: linear-gradient(var(--ink), var(--ink)) center / 34% 34% no-repeat; }
+.dpad .key, .rocker .key { --drop: 0rem; box-shadow: none; }
+.dpad .key--up { grid-area: 1 / 2; border-radius: .7rem .7rem 0 0; }
+.dpad .key--left { grid-area: 2 / 1; border-radius: .7rem 0 0 .7rem; }
+.dpad .key--right { grid-area: 2 / 3; border-radius: 0 .7rem .7rem 0; }
+.dpad .key--down { grid-area: 3 / 2; border-radius: 0 0 .7rem .7rem; }
+
+.key--up::before, .key--down::before, .key--left::before, .key--right::before { content: ''; width: 34%; max-width: 3.5rem; aspect-ratio: 1; background: currentColor; clip-path: polygon(50% 12%, 100% 88%, 0 88%); }
+.key--right::before { rotate: 90deg; }
+.key--down::before { rotate: 180deg; }
+.key--left::before { rotate: -90deg; }
+
+.rocker { flex: none; width: min(50cqw, 34rem); height: min(80cqh, 40cqw, 16rem); display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.rocker .key--left { border-radius: 1.5rem .4rem .4rem 1.5rem; }
+.rocker .key--right { border-radius: .4rem 1.5rem 1.5rem .4rem; }
+
+.actions { flex: none; position: relative; width: min(39cqw, 86cqh, 22rem); aspect-ratio: 1; }
+.actions .key { position: absolute; width: 54%; }
+.actions--2 .key:first-child { top: 0; right: 0; }
+.actions--2 .key:last-child { bottom: 0; left: 0; }
+.actions--1 .key { inset: 0; width: 100%; }
+
+/* Dikey tutuşta başparmaklar ekranın alt yarısına yetişir */
+@container (orientation: portrait) {
+  .pad--dpad-actions, .pad--left-right-action { align-items: flex-end; padding-bottom: 16cqh; }
+}
+
+.pad--waiting { flex-direction: column; justify-content: center; gap: .75rem; text-align: center; }
+.waiting__name { font: 700 clamp(2rem, 13cqmin, 4rem)/1.1 var(--display); overflow-wrap: anywhere; }
+.waiting__status { font-weight: 700; }
+.waiting__message { max-width: 24rem; font-size: 1.125rem; }
+
+.overlay { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 2rem; background: rgb(8 25 27 / .92); color: var(--paper); text-align: center; }
+.overlay p { max-width: 26rem; }
+.overlay__title { font: 700 1.75rem/1.2 var(--display); }

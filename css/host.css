@@ -1,0 +1,58 @@
+/* Ana ekran: birkaç metre öteden okunacak lobi ve oyun sahnesi */
+
+body { display: flex; flex-direction: column; }
+
+.topbar { display: flex; align-items: center; gap: 1.25rem; min-height: 3.75rem; padding: .6rem clamp(1rem, 3vw, 2.5rem); }
+.topbar__brand { font: 700 1.25rem/1 var(--display); color: var(--paper); text-decoration: none; margin-right: auto; }
+.topbar__room { font-weight: 700; white-space: nowrap; }
+.topbar__players { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.topbar .button { flex: none; white-space: nowrap; }
+body[data-view='stage'] .topbar__brand { margin-right: 0; }
+body[data-view='stage'] .topbar__players { margin-right: auto; }
+
+.chip { padding: .1rem .6rem; border-radius: .35rem; background: var(--player); color: var(--ink); font-size: .9375rem; font-weight: 600; }
+.chip.is-gone { opacity: .4; }
+
+.lobby { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-evenly; gap: 2rem; padding: 1rem clamp(1rem, 3vw, 2.5rem) 2rem; }
+.lobby h2 { margin-bottom: .75rem; }
+
+/* Davet: QR ve kod bu ekranın asıl işi */
+.invite { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.invite__qr { flex: none; display: grid; place-items: center; width: clamp(12rem, 36vh, 26rem); aspect-ratio: 1; padding: clamp(.75rem, 2vh, 1.25rem); border-radius: .75rem; background: #fff; color: var(--ink); text-align: center; }
+.invite__qr img, .invite__qr canvas { width: 100%; height: auto; image-rendering: pixelated; }
+.invite__text { display: grid; gap: .75rem; min-width: 0; font-size: clamp(1.0625rem, 1.2vw, 1.4rem); }
+.invite__text strong { overflow-wrap: anywhere; }
+.room-code { display: flex; gap: .16em; padding-bottom: .15em; font-size: clamp(2.5rem, min(11vh, 14vw), 7rem); line-height: 1; min-height: 1.7em; }
+
+/* Oyuncular: konsoldaki kumanda yuvaları gibi, boş yerler de görünür */
+.slots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.slot { display: flex; flex-direction: column; justify-content: center; min-height: 3.1rem; padding: .35rem .8rem; border-radius: .6rem; background: var(--player); color: var(--ink); }
+.slot__name { font-weight: 700; font-size: 1.0625rem; line-height: 1.25; overflow-wrap: anywhere; }
+.slot__state { font-size: .875rem; }
+.slot--empty { background: var(--well); color: var(--mute); box-shadow: inset 0 .25rem 0 rgb(0 0 0 / .25); }
+.slot.is-gone { background: var(--well); color: var(--paper); box-shadow: inset 0 0 0 .2rem var(--player); }
+
+.games { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.game { display: flex; align-items: center; gap: 1.5rem; padding: 1rem 1.25rem; border-radius: .6rem; background: var(--panel); }
+.game__text { flex: 1; min-width: 0; }
+.game p { color: var(--mute); }
+.game__need { white-space: nowrap; }
+.game--error { display: block; border-left: .4rem solid var(--alarm); }
+
+.stage { flex: 1; min-height: 0; display: flex; }
+.stage__game { flex: 1; min-width: 0; position: relative; }
+body[data-view='stage'] { height: 100vh; height: 100dvh; overflow: hidden; }
+body[data-view='stage'] .stage__game { overflow: auto; }
+body[data-view='stage'] .notice--lobby { display: none; }
+
+@media (max-width: 60rem) {
+  .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+  .invite { flex-direction: column; align-items: flex-start; }
+  .invite__text { width: 100%; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game { flex-wrap: wrap; }
+  .game__text { flex-basis: 100%; }
+  .topbar { flex-wrap: wrap; }
+}

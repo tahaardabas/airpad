@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AirPad</title>
+  <meta name="description" content="Bu ekran oyun alanı, telefonlar kumanda.">
+  <meta name="theme-color" content="#0f2b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="entry">
+  <header class="entry__head">
+    <h1>AirPad</h1>
+    <p>Bir ekranı oyun alanı yap, telefonları kumanda olarak bağla.</p>
+  </header>
+
+  <p class="notice" id="file-notice" hidden>
+    Bu sayfa dosyaya çift tıklanarak açıldığında çalışmaz. README dosyasındaki “Bilgisayarda deneme” adımlarını izleyin.
+  </p>
+
+  <main class="entry__choices">
+    <section class="device device--screen">
+      <h2>Ana ekran</h2>
+      <p>Bilgisayarda, tablette ya da TV’de aç. Oda kodunu ve QR kodu gösterir.</p>
+      <a class="button" href="host.html">Oda aç</a>
+    </section>
+
+    <section class="device device--phone">
+      <h2>Telefon</h2>
+      <form action="controller.html" method="get">
+        <label for="room">Ana ekrandaki 4 haneli kod</label>
+        <input class="code-input" id="room" name="room" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+               autocomplete="off" placeholder="0000" title="4 rakam girin" required>
+        <button class="button" type="submit">Odaya katıl</button>
+      </form>
+    </section>
+  </main>
+
+  <script>if (location.protocol === 'file:') document.getElementById('file-notice').hidden = false;</script>
+</body>
+</html>
