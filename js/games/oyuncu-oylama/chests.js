@@ -1,0 +1,23 @@
+/** Ödül/Ceza Sandığı: seçilen oyuncuya yazılacak puan ve sandıktan çıkan şey. */
+export const CHESTS = Object.freeze([
+  { item: 'Altın kese', points: 2 },
+  { item: 'Hazine haritası', points: 1 },
+  { item: 'Dört yapraklı yonca', points: 1 },
+  { item: 'Sihirli lamba', points: 3 },
+  { item: 'Kral tacı', points: 2 },
+  { item: 'Şans kurabiyesi', points: 1 },
+  { item: 'Bir tepsi baklava', points: 2 },
+  { item: 'Joker kartı', points: 1 },
+  { item: 'Büyük ikramiye', points: 3 },
+  { item: 'Alkış yağmuru', points: 1 },
+  { item: 'Delik çuval', points: -1 },
+  { item: 'Boş cüzdan', points: -1 },
+  { item: 'Kırık ayna', points: -2 },
+  { item: 'Trafik cezası', points: -2 },
+  { item: 'Islak çorap', points: -1 },
+  { item: 'Bozuk şemsiye', points: -1 },
+  { item: 'Korsan laneti', points: -3 },
+  { item: 'Bulaşık nöbeti', points: -2 },
+  { item: 'Kayıp anahtar', points: -1 },
+  { item: 'Bayat simit', points: -1 },
+]);

@@ -7,6 +7,10 @@ Bir ekranı oyun alanına, telefonları kumandaya çeviren parti oyunu platformu
 - **Vampir Köylü:** Sesli moderatörlü gizli rol oyunu (4-15 oyuncu).
 - **Kum Saati:** Ekranı kumla dolduran geri sayım, telefonlar aynı süreyi gösterir (0-15 oyuncu).
 - **Choose!:** Parmağını basılı tutanlar arasından rastgele seçer (0-15 oyuncu).
+- **Oyuncu Oylama:** "En geç kalan kim?", "Bu ödül kime verilir?" Herkes telefonundan birini seçer (3-15 oyuncu).
+- **Azınlık Kazanır:** İki seçenekten birini gizlice seç, az kişinin seçtiği taraf puan alır (3-15 oyuncu).
+- **Bunu Kim Yazdı?:** Herkes bir cümle yazar, cümleler adsız okunur, yazanı bulan puan alır (3-15 oyuncu).
+- **Tek Kelime Casusu:** Casusun kelimesi herkesinkinden biraz farklıdır, tek kelimelik ipuçlarından bulunur (3-15 oyuncu).
 - **Girdi Monitörü:** Bağlantıyı ve tuşları denemek için.
 
 ## Bilgisayarda deneme
@@ -19,7 +23,7 @@ python -m http.server 8080
 
 1. `http://localhost:8080` adresini açıp **Oda aç** düğmesine basın.
 2. Lobideki **Telefonsuz denemek için bu bilgisayarda kumanda aç** bağlantısına tıklayın. Her tıklama ayrı bir oyuncu açar.
-3. **Girdi Monitörü**'nü başlatıp kumandadaki tuşlara basın. **Vampir Köylü** için en az 4 kumanda sekmesi açın.
+3. **Girdi Monitörü**'nü başlatıp kumandadaki tuşlara basın. **Vampir Köylü** için en az 4, öteki parti oyunları için en az 3 kumanda sekmesi açın.
 
 Gerçek telefonla denemek için ana ekranı `localhost` yerine bilgisayarın yerel ağ adresiyle açın (Windows'ta `ipconfig` çıktısındaki IPv4 adresi, örneğin `http://192.168.1.20:8080`). QR kod o adrese göre oluşur. Bağlantı açılmıyorsa Windows Güvenlik Duvarı Python'a izin istemiş olabilir.
 
@@ -78,6 +82,72 @@ Telefon bağlı olmadan da açılır.
 - Son parmaktan sonra halka dolar, kura çekilir ve seçilenler büyür. Seçilen parmak o sırada kalkarsa kura baştan başlar.
 - **Ayarlar**'dan kaç kişinin seçileceği (1-10), bekleme ve seçim süreleri değişir. Kuranın başlaması için seçilecek kişiden en az bir fazla parmak gerekir.
 
+## Oyuncu Oylama
+
+Her turda bir soru çıkar, herkes telefonundan bir oyuncu seçer.
+
+- Dört tür vardır ve türü turlar arasında değiştirebilirsiniz: **En…**, **Kime verilir?** (seçilen, ödülü sıralamada rozet olarak taşır), **Ödül/Ceza Sandığı** (sandıktan artı da çıkar, eksi de) ve **Kendi sorun**.
+- Oylar eşitse kura çekilir. **Ayarlar**'dan yeniden oylama, en az oy alanın seçilmesi ya da kimsenin seçilmemesi seçilebilir.
+- Kimin kime oy verdiği baştan gizlidir. Ayarı kapatınca oy pusulalarında isimler yazar.
+
+## Azınlık Kazanır
+
+Ekranda iki seçenek açılır, herkes telefonundan gizlice birini seçer. Az kişinin seçtiği taraf puan alır.
+
+- Eşitlikte kimse puan almaz. **Ayarlar**'dan, herkes aynı tarafı seçince herkesten 1 puan silinmesi açılabilir.
+- **Azınlığın puanı** ayarı "Azınlık küçüldükçe artar" olursa tek kalan, kalabalık bir azınlıktan daha çok puan alır.
+- **Kimin neyi seçtiği gizli kalsın** açıkken isimler gösterilmez, ama puan alanlar puanlarından anlaşılır.
+
+## Bunu Kim Yazdı?
+
+Ekranda bir konu açılır, herkes telefonundan kısa bir cümle yazar. Cümleler karışık sırayla ve adsız okunur, her birinin yazanı oylanır.
+
+- Doğru bilen 1 puan alır. En az bir kişiyi yanıltan yazar da 1 puan alır; **Yanıltan yazar** ayarıyla yanılan kişi başına 1 puana çıkarılabilir ya da kapatılabilir.
+- Yazan da oy verir ki oy vermeyişinden anlaşılmasın. Telefonu bunu yalnızca ona söyler, oyu sayılmaz.
+- Cümle yazmayan o turun oylamalarına katılmaz. Üçten az cümle gelirse tur tahminsiz geçer.
+- Uygunsuz bir cümleyi ana ekrandaki **Bu cümleyi atla** düğmesiyle geçebilirsiniz.
+
+## Tek Kelime Casusu
+
+Herkese aynı gizli kelime gelir, casusa ona yakın bir başkası. Sırayla tek kelimelik ipucu verilir, sonra casus oylanır.
+
+- Kelime, telefonda düğmeye **basılı tutunca** görünür. Casus başlangıçta casus olduğunu bilmez; ikisi de **Ayarlar**'dan değişir.
+- İpuçları telefona yazılır ya da sesli söylenir. Yazarken kendi kelimeniz, birden fazla kelime ve verilmiş ipuçları kabul edilmez.
+- Casus yakalanırsa ötekiler 1'er puan, kaçarsa casus 2 puan alır. Oylar eşitse bir kez yeniden oylanır, yine eşitse casus kaçar.
+- Casus sayısı 3'e kadar çıkar, ama casuslar her zaman azınlıkta kalır.
+
+## Bomba Kimde?
+
+Bir kategori seçilir, bomba birinin elinde yanmaya başlar. Elinde tutan kategoriden bir şey söyler ve telefonundan devreder. Fitil bitince kimdeyse onda patlar.
+
+- Kalan süre gizlidir, tik takların hızlanmasından sezilir. Bombayı tutan telefon titrer. **Ayarlar**'dan kalan süre gösterilebilir, fitil kısaltılıp uzatılabilir.
+- Patlatan 1 puan kaybeder ve sonraki turu başlatır. **Ayarlar**'dan can seçilirse canı biten elenir, son kalan kazanır.
+- Cevabın doğru olup olmadığına masadakiler karar verir. Telefonu kopan olursa bomba sıradakine geçer; ana ekrandaki **Devret** de aynı işi görür.
+
+## Kaos Açık Artırma
+
+Her turda bir sandık çıkar, herkes telefonundan gizli teklif verir. En yüksek teklif sandığı alır ve bütçesinden öder. Sonunda bütçe değil, puan kazandırır.
+
+- Riskli sandıktan artı da çıkar eksi de. İçinde ne olduğunu rastgele seçilen bir oyuncu telefonundan önceden öğrenir; isterse söyler, isterse blöf yapar.
+- 0 vermek pas geçmektir. Herkes 0 verirse sandık kimseye gitmez.
+- Teklifler eşitse eşit kalanlar bir kez daha teklif verir. **Ayarlar**'dan bunun yerine Choose! kurası ya da sandığın kimseye gitmemesi seçilebilir.
+
+## Senkron Buzzer
+
+Ekranda bir kural yazar, örneğin "Zemin mavi olunca bas". Ardından renkli işaretler gelir ve kurala uyan işarette ilk basan 1 puan alır.
+
+- Kurala uymayan işaretler tuzaktır. Tuzağa ya da erken basan 1 puan kaybeder ve o tur bir daha basamaz. **Ayarlar**'dan yalnızca turu kaybetmesi seçilebilir.
+- Ters komutlar ("basma", "farklı") **Ayarlar**'dan kapatılabilir.
+- Tepki süresi hem telefonda hem ana ekranda ölçülür, ikisinin ortalaması alınır. Bağlantısı yavaş olan böylece daha az geride kalır.
+
+## Parti oyunlarında ortak
+
+Telefonu kopan oyuncu dönünce seçimini, yarım kalan metnini, kelimesini ve kalan süreyi geri bulur. Oylamada ve yazmada kopan oyuncu beklenmez.
+
+### Kendi kartlarınız
+
+Kart kullanan oyunlarda ayarlardaki **Kendi kartlarını ekle** bölümüne her satıra bir kart yazın. İkilemlerde ve kelime çiftlerinde iki tarafı `|` ile ayırın: `Uçmak | Görünmez olmak`. Kartlar yalnızca o tarayıcıda saklanır.
+
 ## Yeni Oyun Nasıl Eklenir?
 
 `js/core/` altındaki dosyalara dokunmanız gerekmez.
@@ -91,6 +161,13 @@ Telefon bağlı olmadan da açılır.
      'vampir-koylu',
      'kum-saati',
      'parmak-secici',
+     'oyuncu-oylama',
+     'azinlik-kazanir',
+     'bunu-kim-yazdi',
+     'tek-kelime-casusu',
+     'bomba-kimde',
+     'kaos-acik-artirma',
+     'senkron-buzzer',
      'input-monitor',
      'bilgi-yarismasi',
    ];
@@ -173,5 +250,6 @@ broadcast({ type: MSG.GAME_START, layoutConfig: { type: 'buzzer', label: 'BAS' }
 | `js/core/wake-lock.js` | Ekranı açık tutma |
 | `js/games/` | Oyunlar, şablon ve kayıt listesi |
 | `js/games/_shared/` | Oyunların ortak kullanabileceği parçalar: ayar formu, sinyal sesi, `TIMER_SYNC`, `PICK_RESULT` ve `HAPTIC` mesajları |
+| `js/games/shared/` | Parti oyunlarının ortak parçaları: `party-game.js` (tur akışı, puan, metin toplama, kopup dönme), `voting-engine.js` (oylama), `party-screen.js` ve `party-stage.js` (ana ekran), `party-pad.js` (telefon; oyuna özel ekran `createPad` ile eklenir), `deck-tr.js` (soru havuzu), `narrator.js` (ses) |
 
 Protokole belgedekilere ek iki mesaj vardır: `PONG` (telefon kopmayı ve gecikmeyi ölçer) ve `REJECTED` (oda dolu ya da kumanda başka sekmede açıldı).
